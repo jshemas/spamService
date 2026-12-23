@@ -1,7 +1,7 @@
 {
   "name": "spam-check",
   "description": "A small Node.js module for checking strings against a bundled list of spam words.",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "license": "MIT",
   "funding": "https://github.com/sponsors/jshemas",
   "main": "./dist/cjs/index.js",
