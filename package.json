@@ -1,37 +1,73 @@
 {
   "name": "spam-check",
-  "description": "Module for checking for spam words",
+  "description": "A small Node.js module for checking strings against a bundled list of spam words.",
   "version": "1.0.1",
   "license": "MIT",
-  "main": "app.js",
-  "author": {
-    "name": "Josh Shemas",
-    "email": "jjs90jjs@gmail.com",
-    "url": "https://github.com/jshemas"
-  },
+  "funding": "https://github.com/sponsors/jshemas",
+  "main": "./dist/cjs/index.js",
+  "types": "./types/index.d.ts",
   "scripts": {
+    "build:cjs": "tsc --project tsconfig.build.json --module commonjs --outDir dist/cjs/",
+    "build:declaration": "tsc --project tsconfig.declaration.json --module node16 --moduleResolution node16",
+    "build:esm": "tsc --project tsconfig.build.json --module node16 --moduleResolution node16 --outDir dist/esm/",
+    "build": "rm -rf dist/ && npm run build:cjs && npm run build:esm",
+    "ci": "npm run eslint && npm run build && npm run build:declaration && npm run test",
     "eslint:fix": "eslint . --ext .js --fix",
     "eslint": "eslint . --ext .js",
+    "prepare": "npm run build && npm run build:declaration",
     "test": "node --test ./tests/index.spec.js"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.20",
-    "@babel/eslint-parser": "^7.29.20",
-    "eslint": "^8.57.1",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-promise": "^7.3.0"
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^18.19.130",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-mocha": "^11.3.0",
+    "eslint-plugin-promise": "^7.2.1",
+    "typescript": "6.0.3"
+  },
+  "files": [
+    "/dist",
+    "/types",
+    "index.ts",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
     "url": "http://github.com/jshemas/spamService.git",
     "web": "http://github.com/jshemas/spamService"
   },
+  "homepage": "https://github.com/jshemas/spamService",
+  "bugs": {
+    "url": "https://github.com/jshemas/spamService/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./types": "./types/lib/types.d.ts"
+  },
+  "author": {
+    "name": "Josh Shemas",
+    "email": "jjs90jjs@gmail.com",
+    "url": "https://github.com/jshemas"
+  },
   "keywords": [
-    "spam check",
+    "spam-check",
     "spamcheck",
-    "spam",
-    "profanity",
-    "spammer"
+    "spam-detection",
+    "spam-filter",
+    "text-filter",
+    "content-filter",
+    "profanity-filter",
+    "word-filter",
+    "nodejs"
   ]
 }

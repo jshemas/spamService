@@ -9,10 +9,19 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   buildAndTest:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
+      fail-fast: false
       matrix:
         node-version:
           - 18
@@ -21,14 +30,19 @@ jobs:
           - 24
           - 26
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
+        cache: npm
     - name: Install Dependencies
       run: npm ci
     - name: Linting
       run: npm run eslint
+    - name: Running Typescript
+      run: npm run build
+    - name: Running Typescript Declaration
+      run: npm run build:declaration
     - name: Testing
       run: npm run test

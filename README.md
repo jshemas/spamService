@@ -2,7 +2,11 @@
 
 [![Node.js CI](https://github.com/jshemas/spamService/actions/workflows/node.js.yml/badge.svg?branch=master)](https://github.com/jshemas/spamService/actions/workflows/node.js.yml)
 
-A simple node module for checking for spam in user inputs. This module comes with a full list of spam words!
+A small Node.js module for checking strings against a bundled list of spam words.
+
+## Requirements
+
+- Node.js 18 or newer
 
 ## Installation
 
@@ -13,31 +17,62 @@ npm install spam-check
 ## Usage
 
 ```javascript
-var spamCheck = require('spam-check');
-var options = {'string':'poop'};
-spamCheck(options, function(err, results) {
-  console.log("err:",err);
-  console.log("results:",results);
-});
+const spamCheck = require('spam-check');
+
+const options = { string: 'poop' };
+
+const results = await spamCheck(options);
+console.log(results); // { spam: true }
 ```
 
-You can also set a type flag for either full matches or partial matches. Below is an example for a partial match.
+The default matching mode is `part`, which searches for spam words anywhere in the input.
 
 ```javascript
-var spamCheck = require('spam-check');
-var options = {'string':'wordspoopwords','type':'part'};
-spamCheck(options, function(err, results) {
-  console.log("err:",err);
-  console.log("results:",results);
+const results = await spamCheck({
+  string: 'wordspoopwords',
+  type: 'part',
 });
+console.log(results); // { spam: true }
+```
+
+Use `type: 'full'` to require an exact match.
+
+```javascript
+const results = await spamCheck({ string: 'poop', type: 'full' });
+console.log(results); // { spam: true }
 ```
 
 ## Results
 
-Check the return for a `err` flag. If err is set to true, then the input was invalid. Otherwise it will be set to false. The above example will return something like...
+The promise resolves with a result object:
 
 ```javascript
+// Valid input
 { spam: true }
+
+```
+
+The result contains a `spam` boolean. Missing or invalid input rejects the promise with an error whose message is `No String Input`.
+
+```javascript
+try {
+  await spamCheck({ string: '' });
+} catch (error) {
+  console.error(error.message); // No String Input
+}
+```
+
+## TypeScript
+
+The package exports its function and includes TypeScript declarations.
+
+```typescript
+import spamCheck = require('spam-check');
+
+async function run() {
+  const result = await spamCheck({ string: 'poop', type: 'full' });
+  console.log(result.spam);
+}
 ```
 
 ## Support

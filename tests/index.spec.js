@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { describe, it } = require('node:test');
-const app = require('../app');
+const app = require('../dist/cjs/index.js');
 
 // empty value
 const empty = '';
@@ -39,98 +39,67 @@ const options12 = { string: string3, type: typeP };
 const options13 = { string: string4 };
 const options14 = { string: string5 };
 
-const runCheck = (options) => {
-  let outcome;
-
-  app(options, (err, result) => {
-    outcome = { err, result };
-  });
-
-  return outcome;
-};
-
 describe('SpamCheck: ', () => {
-  it('general test - return true', () => {
-    const { err, result } = runCheck(options1);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('general test - return true', async () => {
+    assert.deepEqual(await app(options1), { spam: false });
   });
 
-  it('good var - used string 1 - no type - return true', () => {
-    const { err, result } = runCheck(options2);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('good var - used string 1 - no type - return true', async () => {
+    assert.deepEqual(await app(options2), { spam: false });
   });
 
-  it('good var - used string 1 - type set to full - return true', () => {
-    const { err, result } = runCheck(options3);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('good var - used string 1 - type set to full - return true', async () => {
+    assert.deepEqual(await app(options3), { spam: false });
   });
 
-  it('good var - used string 1 - type set to part - return true', () => {
-    const { err, result } = runCheck(options4);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('good var - used string 1 - type set to part - return true', async () => {
+    assert.deepEqual(await app(options4), { spam: false });
   });
 
-  it('good var - used string 1 - type set to test - return true', () => {
-    const { err, result } = runCheck(options5);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('good var - used string 1 - type set to test - return true', async () => {
+    assert.deepEqual(await app(options5), { spam: false });
   });
 
-  it('bad var - no input - return false', () => {
-    const { err, result } = runCheck(options6);
-    assert.equal(err, true);
-    assert.equal(result.error, 'No String Input');
+  it('bad var - no input - rejects', async () => {
+    await assert.rejects(app(options6), {
+      name: 'Error',
+      message: 'No String Input',
+    });
   });
 
-  it('bad var - used string 2 - no type - return false', () => {
-    const { err, result } = runCheck(options7);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 2 - no type - return false', async () => {
+    assert.deepEqual(await app(options7), { spam: true });
   });
 
-  it('bad var - used string 2 - type full - return false', () => {
-    const { err, result } = runCheck(options8);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 2 - type full - return false', async () => {
+    assert.deepEqual(await app(options8), { spam: true });
   });
 
-  it('bad var - used string 2 - type part - return false', () => {
-    const { err, result } = runCheck(options9);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 2 - type part - return false', async () => {
+    assert.deepEqual(await app(options9), { spam: true });
   });
 
-  it('bad var - used string 3 - no type  - return false', () => {
-    const { err, result } = runCheck(options10);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 3 - no type  - return false', async () => {
+    assert.deepEqual(await app(options10), { spam: true });
   });
 
-  it('good var - used string 3 - type full - return true', () => {
-    const { err, result } = runCheck(options11);
-    assert.equal(err, false);
-    assert.equal(result.spam, false);
+  it('good var - used string 3 - type full - return true', async () => {
+    assert.deepEqual(await app(options11), { spam: false });
   });
 
-  it('bad var - used string 3 - type part - return false', () => {
-    const { err, result } = runCheck(options12);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 3 - type part - return false', async () => {
+    assert.deepEqual(await app(options12), { spam: true });
   });
 
-  it('bad var - used string 4 - return false', () => {
-    const { err, result } = runCheck(options13);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 4 - return false', async () => {
+    assert.deepEqual(await app(options13), { spam: true });
   });
 
-  it('bad var - used string 5 - return false', () => {
-    const { err, result } = runCheck(options14);
-    assert.equal(err, false);
-    assert.equal(result.spam, true);
+  it('bad var - used string 5 - return false', async () => {
+    assert.deepEqual(await app(options14), { spam: true });
+  });
+
+  it('exports checkSpam for promise-based named calls', async () => {
+    assert.deepEqual(await app.checkSpam(options7), { spam: true });
   });
 });
