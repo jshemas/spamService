@@ -12,7 +12,7 @@
   "scripts": {
     "eslint:fix": "eslint . --ext .js --fix",
     "eslint": "eslint . --ext .js",
-    "test": "mocha ./tests/index.spec.js"
+    "test": "node --test ./tests/index.spec.js"
   },
   "devDependencies": {
     "@babel/core": "^7.29.20",
@@ -20,10 +20,7 @@
     "eslint": "^8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-mocha": "^10.5.0",
-    "eslint-plugin-promise": "^7.3.0",
-    "expect.js": "^0.3.1",
-    "mocha": "^12.0.3"
+    "eslint-plugin-promise": "^7.3.0"
   },
   "repository": {
     "type": "git",

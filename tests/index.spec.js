@@ -1,4 +1,5 @@
-const expect = require('expect.js');
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
 const app = require('../app');
 
 // empty value
@@ -38,116 +39,98 @@ const options12 = { string: string3, type: typeP };
 const options13 = { string: string4 };
 const options14 = { string: string5 };
 
-describe('SpamCheck: ', function () {
-  it('general test - return true', function (done) {
-    app(options1, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+const runCheck = (options) => {
+  let outcome;
+
+  app(options, (err, result) => {
+    outcome = { err, result };
   });
 
-  it('good var - used string 1 - no type - return true', function (done) {
-    app(options2, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+  return outcome;
+};
+
+describe('SpamCheck: ', () => {
+  it('general test - return true', () => {
+    const { err, result } = runCheck(options1);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('good var - used string 1 - type set to full - return true', function (done) {
-    app(options3, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+  it('good var - used string 1 - no type - return true', () => {
+    const { err, result } = runCheck(options2);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('good var - used string 1 - type set to part - return true', function (done) {
-    app(options4, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+  it('good var - used string 1 - type set to full - return true', () => {
+    const { err, result } = runCheck(options3);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('good var - used string 1 - type set to test - return true', function (done) {
-    app(options5, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+  it('good var - used string 1 - type set to part - return true', () => {
+    const { err, result } = runCheck(options4);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('bad var - no input - return false', function (done) {
-    app(options6, function (err, result) {
-      expect(err).to.be(true);
-      expect(result.error).to.be('No String Input');
-      done();
-    });
+  it('good var - used string 1 - type set to test - return true', () => {
+    const { err, result } = runCheck(options5);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('bad var - used string 2 - no type - return false', function (done) {
-    app(options7, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - no input - return false', () => {
+    const { err, result } = runCheck(options6);
+    assert.equal(err, true);
+    assert.equal(result.error, 'No String Input');
   });
 
-  it('bad var - used string 2 - type full - return false', function (done) {
-    app(options8, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - used string 2 - no type - return false', () => {
+    const { err, result } = runCheck(options7);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 
-  it('bad var - used string 2 - type part - return false', function (done) {
-    app(options9, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - used string 2 - type full - return false', () => {
+    const { err, result } = runCheck(options8);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 
-  it('bad var - used string 3 - no type  - return false', function (done) {
-    app(options10, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - used string 2 - type part - return false', () => {
+    const { err, result } = runCheck(options9);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 
-  it('good var - used string 3 - type full - return true', function (done) {
-    app(options11, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(false);
-      done();
-    });
+  it('bad var - used string 3 - no type  - return false', () => {
+    const { err, result } = runCheck(options10);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 
-  it('bad var - used string 3 - type part - return false', function (done) {
-    app(options12, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('good var - used string 3 - type full - return true', () => {
+    const { err, result } = runCheck(options11);
+    assert.equal(err, false);
+    assert.equal(result.spam, false);
   });
 
-  it('bad var - used string 4 - return false', function (done) {
-    app(options13, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - used string 3 - type part - return false', () => {
+    const { err, result } = runCheck(options12);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 
-  it('bad var - used string 5 - return false', function (done) {
-    app(options14, function (err, result) {
-      expect(err).to.be(false);
-      expect(result.spam).to.be(true);
-      done();
-    });
+  it('bad var - used string 4 - return false', () => {
+    const { err, result } = runCheck(options13);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
+  });
+
+  it('bad var - used string 5 - return false', () => {
+    const { err, result } = runCheck(options14);
+    assert.equal(err, false);
+    assert.equal(result.spam, true);
   });
 });

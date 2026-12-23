@@ -1,18 +1,7 @@
 {
   "extends": [
-    "../.eslintrc.json",
-    "plugin:mocha/recommended"
+    "../.eslintrc.json"
   ],
-  "plugins": [
-    "mocha"
-  ],
-  "env": {
-    "mocha": true
-  },
-  "globals": {
-    "expect": "readonly",
-    "sinon": "readonly"
-  },
   "rules": {
     "func-names": 0,
     "no-console": 0,
