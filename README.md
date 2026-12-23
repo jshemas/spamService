@@ -1,6 +1,6 @@
 # spamCheck
 
-[![Node.js CI](https://github.com/jshemas/spamService/workflows/Node.js%20CI/badge.svg?branch=master)](https://github.com/jshemas/spamService/actions?query=branch%3Amaster)
+[![Node.js CI](https://github.com/jshemas/spamService/actions/workflows/node.js.yml/badge.svg?branch=master)](https://github.com/jshemas/spamService/actions/workflows/node.js.yml)
 
 A simple node module for checking for spam in user inputs. This module comes with a full list of spam words!
 
@@ -40,20 +40,14 @@ Check the return for a `err` flag. If err is set to true, then the input was inv
 { spam: true }
 ```
 
-## Tests
+## Support
 
-You have to have mocha running. To install it run...
+If spam-check helps your project, please consider [sponsoring its maintenance](https://github.com/sponsors/jshemas). Sponsorship supports dependency updates, bug fixes, compatibility testing, documentation, and improvements to the library.
 
-```bash
-npm install mocha -g
-```
+## License
 
-Then you can run the tests by turning on the server and run...
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
-```bash
-mocha tests/
-```
+## Security
 
-## TODO
-
--Add other Validation rules
+See [SECURITY.md](SECURITY.md) for security reporting instructions.
