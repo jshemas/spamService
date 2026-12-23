@@ -46,6 +46,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('good var - used string 1 - no type - return true', function (done) {
     app(options2, function (err, result) {
       expect(err).to.be(false);
@@ -53,6 +54,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('good var - used string 1 - type set to full - return true', function (done) {
     app(options3, function (err, result) {
       expect(err).to.be(false);
@@ -60,6 +62,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('good var - used string 1 - type set to part - return true', function (done) {
     app(options4, function (err, result) {
       expect(err).to.be(false);
@@ -67,6 +70,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('good var - used string 1 - type set to test - return true', function (done) {
     app(options5, function (err, result) {
       expect(err).to.be(false);
@@ -74,6 +78,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - no input - return false', function (done) {
     app(options6, function (err, result) {
       expect(err).to.be(true);
@@ -81,6 +86,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 2 - no type - return false', function (done) {
     app(options7, function (err, result) {
       expect(err).to.be(false);
@@ -88,6 +94,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 2 - type full - return false', function (done) {
     app(options8, function (err, result) {
       expect(err).to.be(false);
@@ -95,6 +102,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 2 - type part - return false', function (done) {
     app(options9, function (err, result) {
       expect(err).to.be(false);
@@ -102,6 +110,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 3 - no type  - return false', function (done) {
     app(options10, function (err, result) {
       expect(err).to.be(false);
@@ -109,6 +118,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('good var - used string 3 - type full - return true', function (done) {
     app(options11, function (err, result) {
       expect(err).to.be(false);
@@ -116,6 +126,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 3 - type part - return false', function (done) {
     app(options12, function (err, result) {
       expect(err).to.be(false);
@@ -123,6 +134,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 4 - return false', function (done) {
     app(options13, function (err, result) {
       expect(err).to.be(false);
@@ -130,6 +142,7 @@ describe('SpamCheck: ', function () {
       done();
     });
   });
+
   it('bad var - used string 5 - return false', function (done) {
     app(options14, function (err, result) {
       expect(err).to.be(false);
